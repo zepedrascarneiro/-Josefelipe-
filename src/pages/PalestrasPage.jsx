@@ -180,13 +180,14 @@ export default function PalestrasPage() {
     <div style={{ minHeight: '100vh', backgroundColor: '#fff', color: '#111', fontFamily: "'Inter', sans-serif" }}>
       {/* Nav simples */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="/" className="text-sm font-bold tracking-widest text-black/80 hover:text-black transition">
-            JOSE FELIPE CARNEIRO
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <a href="/" className="text-xs sm:text-sm font-bold tracking-widest text-black/80 hover:text-black transition whitespace-nowrap">
+            <span className="sm:hidden">JF CARNEIRO</span>
+            <span className="hidden sm:inline">JOSE FELIPE CARNEIRO</span>
           </a>
           <a href="#contratar" onClick={e => { e.preventDefault(); document.querySelector('#contratar')?.scrollIntoView({ behavior: 'smooth' }) }}
-            className="bg-black text-white text-xs font-bold px-5 py-2.5 rounded-lg hover:bg-gray-800 transition">
-            CONTRATAR PALESTRA
+            className="bg-black text-white text-[11px] sm:text-xs font-bold px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg hover:bg-gray-800 transition whitespace-nowrap shrink-0">
+            CONTRATAR
           </a>
         </div>
       </nav>
