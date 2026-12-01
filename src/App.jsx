@@ -24,10 +24,10 @@ export default function App() {
         <Hero />
         <ClientLogos />
         <Sobre />
-        <Livro />
         <JornadaVideo />
 
         <Palestras />
+        <Livro />
         <Contato />
       </main>
 
