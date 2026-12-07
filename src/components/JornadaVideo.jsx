@@ -32,11 +32,11 @@ export default function JornadaVideo() {
         loop
         playsInline
         className="absolute inset-0 w-full h-full object-cover"
-        style={{ y: videoY, scale: 1.15, filter: 'blur(10px) brightness(0.55)' }}
+        style={{ y: videoY, scale: 1.15, filter: 'blur(14px) brightness(0.85)' }}
       />
       <div
         className="absolute inset-0"
-        style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.78) 40%, rgba(0,0,0,0.9) 100%)' }}
+        style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.25) 40%, rgba(0,0,0,0.55) 100%)' }}
       />
 
       <button

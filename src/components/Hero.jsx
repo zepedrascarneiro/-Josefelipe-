@@ -1,8 +1,6 @@
-import { useRef, Suspense, lazy } from 'react'
+import { useRef } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-
-const Hero3D = lazy(() => import('./Hero3D'))
 
 // Revela os blocos de texto em cascata (eyebrow → título → texto → botões)
 // em vez de tudo aparecer junto.
@@ -52,13 +50,6 @@ export default function Hero() {
           y: bgY,
         }}
       />
-
-      {/* Acento 3D — só desktop/tablet, carrega sob demanda */}
-      <div className="hidden md:block" style={{ position: 'absolute', inset: 0 }}>
-        <Suspense fallback={null}>
-          <Hero3D />
-        </Suspense>
-      </div>
 
       {/* Gradiente contínuo para legibilidade */}
       <div
