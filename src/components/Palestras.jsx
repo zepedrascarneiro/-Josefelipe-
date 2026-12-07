@@ -58,6 +58,25 @@ function VideoVSL() {
   )
 }
 
+// Caixa de formato/prazo com tilt 3D leve seguindo o mouse.
+function FormatoCard({ icon: Icon, titulo, sub }) {
+  const tilt = useTilt(6)
+  return (
+    <motion.div
+      onMouseMove={tilt.onMouseMove}
+      onMouseLeave={tilt.onMouseLeave}
+      style={tilt.style}
+      className="flex items-center gap-3 bg-white p-5 border border-gray-100 shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-shadow duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.12)]"
+    >
+      <Icon className="text-[#c9a84c] shrink-0" size={22} strokeWidth={1.75} />
+      <div>
+        <p className="text-sm font-bold text-black">{titulo}</p>
+        <p className="text-xs text-gray-400">{sub}</p>
+      </div>
+    </motion.div>
+  )
+}
+
 // Card de tema com tilt 3D leve seguindo o mouse.
 function TemaCard({ t, i }) {
   const tilt = useTilt(5)
@@ -135,28 +154,10 @@ export default function Palestras() {
         </motion.div>
 
         {/* Formato/prazo — informação que um RH filtra antes de escrever */}
-        <div className="flex flex-wrap gap-x-10 gap-y-5 mb-16 pb-10 border-b border-gray-100">
-          <div className="flex items-center gap-3">
-            <Clock className="text-[#c9a84c] shrink-0" size={22} strokeWidth={1.75} />
-            <div>
-              <p className="text-sm font-bold text-black">40–60 min</p>
-              <p className="text-xs text-gray-400">Duração da palestra</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <Monitor className="text-[#c9a84c] shrink-0" size={22} strokeWidth={1.75} />
-            <div>
-              <p className="text-sm font-bold text-black">Presencial ou online</p>
-              <p className="text-xs text-gray-400">Formato sob medida pro evento</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <Zap className="text-[#c9a84c] shrink-0" size={22} strokeWidth={1.75} />
-            <div>
-              <p className="text-sm font-bold text-black">Resposta em até 48h</p>
-              <p className="text-xs text-gray-400">Pra toda proposta recebida</p>
-            </div>
-          </div>
+        <div className="grid sm:grid-cols-3 gap-4 mb-16 pb-10 border-b border-gray-100">
+          <FormatoCard icon={Clock} titulo="40–60 min" sub="Duração da palestra" />
+          <FormatoCard icon={Monitor} titulo="Presencial ou online" sub="Formato sob medida pro evento" />
+          <FormatoCard icon={Zap} titulo="Resposta em até 48h" sub="Pra toda proposta recebida" />
         </div>
 
         {/* VSL — largura cheia da seção, tratamento de hero pra puxar atenção antes dos temas */}
